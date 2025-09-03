@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Review To-Do List</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1c1c1c, #2d2d2d);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #ffcc00;
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+    }
+
+    input, textarea, button {
+      width: 95%;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input, textarea {
+      background: #2d2d2d;
+      color: #fff;
+      border: 1px solid #444;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ffcc00;
+      box-shadow: 0 0 8px #ffcc00;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ffcc00, #ff8800);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #ffcc00;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: linear-gradient(135deg, #333, #444);
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease;
+    }
+
+    li:hover {
+      transform: translateY(-3px);
+    }
+
+    li p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .actions button {
+      width: auto;
+      margin-right: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .actions button:first-child {
+      background: #28a745;
+      color: #fff;
+    }
+
+    .actions button:first-child:hover {
+      background: #218838;
+    }
+
+    .actions button:last-child {
+      background: #dc3545;
+      color: #fff;
+    }
+
+    .actions button:last-child:hover {
+      background: #c82333;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎬 Movie Review To-Do List</h2>
+    <input type="text" id="movieTitle" placeholder="Movie title">
+    <textarea id="movieReview" placeholder="Write your review..."></textarea>
+    <button onclick="addReview()">Add Review</button>
+    <ul id="reviewList"></ul>
+  </div>
+
+  <script>
+    function addReview() {
+      let title = document.getElementById("movieTitle").value.trim();
+      let review = document.getElementById("movieReview").value.trim();
+
+      if (title === "" || review === "") {
+        alert("Please enter both movie title and review!");
+        return;
+      }
+
+      let li = document.createElement("li");
+      let content = document.createElement("p");
+      content.innerHTML = `<strong>${title}</strong>: ${review}`;
+      li.appendChild(content);
+
+      let actions = document.createElement("div");
+      actions.className = "actions";
+
+      let doneBtn = document.createElement("button");
+      doneBtn.innerText = "Watched ✔";
+      doneBtn.onclick = () => {
+        content.classList.toggle("done");
+      };
+
+      let delBtn = document.createElement("button");
+      delBtn.innerText = "Delete 🗑";
+      delBtn.onclick = () => {
+        li.remove();
+      };
+
+      actions.appendChild(doneBtn);
+      actions.appendChild(delBtn);
+      li.appendChild(actions);
+
+      document.getElementById("reviewList").appendChild(li);
+
+      // clear inputs
+      document.getElementById("movieTitle").value = "";
+      document.getElementById("movieReview").value = "";
+    }
+  </script>
+</body>
+</html>
